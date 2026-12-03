@@ -121,6 +121,15 @@ function rolPorDefecto(ficha, puesto) {
 
 // equipo: { nombre, formacion?, ofensiva, defensiva, capitan (índice),
 //           alineacion: [{ ficha, rareza, rol?, casilla? }] × 11 }
+// Atributos finales y media de un jugador ya preparado. También la usa el
+// motor cuando cambian sus bonificaciones vivas.
+export function calcularAtributos(j) {
+  j.attrs = {};
+  for (const a of LISTA_ATRIBUTOS) j.attrs[a] = Math.max(1, j.base[a] + j.ajuste + (j.bonos[a] ?? 0) + (j.vivos[a] ?? 0));
+  j.mediaExacta = mediaEnRol(j.attrs, j.rol);
+  j.media = Math.round(j.mediaExacta);
+}
+
 export function prepararEquipo(equipo) {
   if (!OFENSIVAS[equipo.ofensiva]) throw new Error(`Estrategia ofensiva desconocida: ${equipo.ofensiva}`);
   if (!DEFENSIVAS[equipo.defensiva]) throw new Error(`Estrategia defensiva desconocida: ${equipo.defensiva}`);
@@ -165,6 +174,7 @@ export function prepararEquipo(equipo) {
       esCapitan: i === equipo.capitan,
       base: atributosDeRareza(carta.ficha, carta.rareza),
       bonos: {},
+      vivos: {},
       energia: 100,
     };
   });
@@ -183,14 +193,11 @@ export function prepararEquipo(equipo) {
     j.ajuste = fam + afi + qui;
   });
 
-  const bonificaciones = aplicarBonificaciones(jugadores);
+  const bonificaciones = aplicarBonificaciones(jugadores, { ofensiva: equipo.ofensiva, defensiva: equipo.defensiva });
 
   for (const j of jugadores) {
-    j.attrs = {};
-    for (const a of LISTA_ATRIBUTOS) j.attrs[a] = Math.max(1, j.base[a] + j.ajuste + (j.bonos[a] ?? 0));
+    calcularAtributos(j);
     j.mediaBase = Math.round(mediaEnRol(j.base, j.rol));
-    j.mediaExacta = mediaEnRol(j.attrs, j.rol);
-    j.media = Math.round(j.mediaExacta);
   }
 
   return {

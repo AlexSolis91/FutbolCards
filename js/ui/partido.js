@@ -15,7 +15,7 @@ import { narrar } from './narracion.js';
 
 // Espera tras cada evento (ms, a velocidad x1). Los remates necesitan más
 // tiempo: pase, remate y balón a la red o al portero.
-const ESPERA = { gol: 2900, parada: 1900, fuera: 1800, perdida: 900, avance: 900, contragolpe: 1000, recicla: 800, posesion: 700, descanso: 1800, tactica: 600, cambio: 800, final: 0 };
+const ESPERA = { gol: 2900, parada: 1900, fuera: 1800, perdida: 900, avance: 900, contragolpe: 1000, recicla: 800, posesion: 700, descanso: 1800, tactica: 600, bonificacion: 900, cambio: 800, final: 0 };
 const ESPERA_SILENCIOSA = 600;
 
 export function pantallaPartido(app, { club, ir }) {
@@ -78,7 +78,7 @@ export function pantallaPartido(app, { club, ir }) {
   function mostrarEvento(e, rapido = false) {
     ultimoMinuto = e.minuto;
     minutoEl.textContent = `${e.minuto}'`;
-    if (e.tipo === 'tactica' || e.tipo === 'cambio') vista.sincronizar(partido.estado.eq);
+    if (['tactica', 'cambio', 'bonificacion'].includes(e.tipo)) vista.sincronizar(partido.estado.eq);
     vista.evento(e, rapido);
     if (e.tipo === 'gol') {
       golesEl.textContent = `${e.marcador[0]} – ${e.marcador[1]}`;
@@ -191,7 +191,7 @@ export function pantallaPartido(app, { club, ir }) {
       tp.ofensiva = o.value;
       tp.defensiva = d.value;
       aplicarTacticaPartido();
-      for (const e of partido.estado.eventos.slice(-1)) mostrarEvento(e);
+      mostrarEvento(partido.estado.eventos.findLast((e) => e.tipo === 'tactica'));
     });
   }
 
@@ -227,7 +227,7 @@ export function pantallaPartido(app, { club, ir }) {
       const casilla = enCampo[i].casilla;
       partido.sustituir(0, i, { ficha: carta.ficha, rareza: carta.rareza, rol: valorEnPuesto(carta, puesto).rol, uid: carta.uid, casilla });
       tp.alineacion[i] = { uid: carta.uid, rol: partido.estado.eq[0].jugadores[i].rol, casilla };
-      mostrarEvento(partido.estado.eventos.at(-1));
+      mostrarEvento(partido.estado.eventos.findLast((e) => e.tipo === 'cambio'));
     }, 'Hacer cambio');
   }
 

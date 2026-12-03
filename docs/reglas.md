@@ -103,6 +103,16 @@ Además: rol natural + hasta 2 secundarios, pie bueno / pie malo (1–5), nacion
   Ejemplo de forma: "si juega de Mediapunta: +3 Pase corto a los medios".
 - **Habilidad de Capitán**: solo capitanes emblemáticos; se activa si llevan el brazalete.
 - Toda bonificación es un número aplicado a atributos (nunca texto sin efecto).
+- **Seis tipos nuevos** (aprobados el 2026-12-03, para jugadores nuevos; los 42 anteriores no cambian):
+  1. **Pareja con nombre** (`pareja`): con uno o varios jugadores concretos en el once (por id; pueden no existir aún).
+  2. **Táctica** (`tactica`): si el equipo usa ciertas estrategias ofensivas o defensivas.
+  3. **Marcador** (`marcador`): ganando, empatando o perdiendo.
+  4. **Minuto** (`minuto`): desde/hasta cierto minuto.
+  5. **Contra el rival** (objetivo `rival`): resta atributos a jugadores rivales.
+  6. **Con costo**: efecto con atributos negativos.
+- Marcador, minuto y rival son bonificaciones **vivas**: solo cuentan durante el partido (no en la media de Mi Club). La crónica anuncia las de marcador y minuto la primera vez que se activan.
+- Fuerza de referencia (`node herramientas/bonificaciones.mjs`, ruido ±0,5 puntos): propio +3/+2 o +5/−3 ≈ 0; línea +2/+2 ≈ 0,1–0,8; delanteros rivales −2/−2 ≈ 1,2; desde el 75, línea +5/+5 ≈ 0,8; perdiendo/ganando, línea +4/+4 ≈ 0,3–0,6. Contra el rival es la más fuerte: usar −2/−2 como tope.
+- **Variedad** (regla del 2026-12-03): en los jugadores nuevos no repetir el mismo patrón ("con N compañeros de tal país"); algo de repetición vale, abusar no. Antes de diseñar, contar los patrones ya usados.
 - Regla de código: una función universal por tipo de condición y por tipo de efecto; las fichas solo combinan esas piezas.
 
 ## 7. Equilibrio (regla de oro)

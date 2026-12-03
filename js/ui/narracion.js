@@ -29,6 +29,8 @@ export function narrar(e, nombre, equipos) {
       return `Descanso: ${equipos[0]} ${e.marcador[0]} – ${e.marcador[1]} ${equipos[1]}`;
     case 'final':
       return `Final del partido: ${equipos[0]} ${e.marcador[0]} – ${e.marcador[1]} ${equipos[1]}`;
+    case 'bonificacion':
+      return `${n(e.jugador)} activa «${e.nombre}»`;
     case 'tactica':
       return `${equipos[e.lado]} cambia su planteamiento`;
     case 'cambio':

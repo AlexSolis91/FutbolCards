@@ -16,7 +16,8 @@ import {
   OFENSIVAS, DEFENSIVAS, TABLA_ESTRATEGIAS, CARRILES,
   ESPEJO_CARRIL, ESPEJO_FRANJA,
 } from './reglas.js';
-import { prepararEquipo, promedioPonderado } from './encaje.js';
+import { prepararEquipo, promedioPonderado, calcularAtributos } from './encaje.js';
+import { aplicarVivas, tieneVivas } from './bonificaciones.js';
 
 // Equipo listo para el motor + su ajuste oculto por casillas (calibración).
 function prepararParaMotor(definicion) {
@@ -128,6 +129,42 @@ export function crearPartido({ local, visitante, semilla = 1 }) {
     st.eventos.push(e);
     return e;
   };
+
+  // Bonificaciones vivas (marcador, minuto, rival): se revisan al empezar cada
+  // posesión y al cambiar un equipo. Si nadie las tiene, no cuesta nada.
+  let claveVivas = null;
+  let activasAntes = new Set();
+  function refrescarVivas() {
+    if (!st.eq.some((eq) => tieneVivas(eq.jugadores))) return;
+    const minuto = Math.min(90, Math.floor(st.t / 60) + 1);
+    const clave = `${minuto}:${st.marcador}`;
+    if (clave === claveVivas) return;
+    claveVivas = clave;
+    for (const eq of st.eq) for (const j of eq.jugadores) j.vivos = {};
+    const activas = new Set();
+    const nuevas = [];
+    st.eq.forEach((eq, lado) => {
+      const lista = aplicarVivas(eq.jugadores, st.eq[1 - lado].jugadores, {
+        ofensiva: eq.ofensiva, defensiva: eq.defensiva, minuto, diferencia: st.marcador[lado] - st.marcador[1 - lado],
+      });
+      for (const b of lista) {
+        if (!b.cambia) continue; // las fijas contra el rival no se anuncian
+        const id = `${lado}:${b.jugador}:${b.nombre}`;
+        activas.add(id);
+        if (!activasAntes.has(id)) nuevas.push({ lado, ...b });
+      }
+    });
+    activasAntes = activas;
+    for (const eq of st.eq) for (const j of eq.jugadores) calcularAtributos(j);
+    // Cada una se anuncia solo la primera vez.
+    for (const b of nuevas) {
+      const id = `${b.lado}:${b.jugador}:${b.nombre}`;
+      if (anunciadas.has(id)) continue;
+      anunciadas.add(id);
+      emitir({ tipo: 'bonificacion', lado: b.lado, jugador: b.jugador, nombre: b.nombre });
+    }
+  }
+  const anunciadas = new Set();
 
   function avanzarTiempo(dt, lado) {
     st.t += dt;
@@ -241,6 +278,7 @@ export function crearPartido({ local, visitante, semilla = 1 }) {
       st.lado = 1 - st.saque;
       st.franja = 'def';
     }
+    refrescarVivas();
     const lado = st.lado;
     const atq = st.eq[lado];
     const of = OFENSIVAS[atq.ofensiva];
@@ -292,6 +330,9 @@ export function crearPartido({ local, visitante, semilla = 1 }) {
     st.definiciones[lado] = definicion;
     st.eq[lado] = prepararParaMotor(definicion);
     for (const j of st.eq[lado].jugadores) j.energia = energia.get(j.id) ?? 100;
+    claveVivas = null;
+    // Quita los efectos vivos anteriores; la próxima posesión aplica los nuevos.
+    for (const eq of st.eq) for (const j of eq.jugadores) if (Object.keys(j.vivos).length) { j.vivos = {}; calcularAtributos(j); }
   }
 
   return {

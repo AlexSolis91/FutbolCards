@@ -379,3 +379,67 @@ test('club guardado: al quitar los jugadores de ejemplo el once se completa con 
     assert.ok(eq.jugadores.every((j) => j.casilla === 'POR' || j.ficha.roles[0] !== 'portero'), f);
   }
 });
+
+// Equipo con una bonificación puesta a mano en el jugador `i`.
+function conBono(semilla, bono, i = 9, extra = {}) {
+  const e = equipoAleatorio(crearRng(semilla), { media: 80, formacion: '4-3-3', ...extra });
+  e.alineacion = e.alineacion.map((c, k) => ({ ...c, ficha: { ...c.ficha, id: `s${semilla}-${k}`, bonificaciones: k === i && bono ? [bono] : [], capitan: undefined } }));
+  return e;
+}
+const propio = (atributos) => ({ tipo: 'atributos', objetivo: { tipo: 'propio' }, atributos });
+const bonoDe = (eq, i, a) => eq.jugadores[i].bonos[a] ?? 0;
+
+test('bonificaciones nuevas: pareja, táctica y con costo', () => {
+  const pareja = (id) => ({ nombre: 'P', condicion: { tipo: 'pareja', jugadores: [id] }, efecto: propio({ regate: 3 }) });
+  assert.equal(bonoDe(prepararEquipo(conBono(1, pareja('s1-5'))), 9, 'regate'), 3);
+  assert.equal(bonoDe(prepararEquipo(conBono(1, pareja('no-existe-aun'))), 9, 'regate'), 0);
+  const tac = { nombre: 'T', condicion: { tipo: 'tactica', ofensiva: ['contraataque'], defensiva: ['bloqueBajo'] }, efecto: propio({ velocidad: 4 }) };
+  assert.equal(bonoDe(prepararEquipo({ ...conBono(1, tac), ofensiva: 'contraataque', defensiva: 'bloqueBajo' }), 9, 'velocidad'), 4);
+  assert.equal(bonoDe(prepararEquipo({ ...conBono(1, tac), ofensiva: 'contraataque', defensiva: 'presionAlta' }), 9, 'velocidad'), 0);
+  const costo = { nombre: 'C', condicion: { tipo: 'siempre' }, efecto: propio({ regate: 5, resistencia: -3 }) };
+  const sin = prepararEquipo(conBono(1, null)).jugadores[9].attrs;
+  const con = prepararEquipo(conBono(1, costo)).jugadores[9].attrs;
+  assert.ok(Math.abs(con.regate - sin.regate - 5) < 1e-9);
+  assert.ok(Math.abs(con.resistencia - sin.resistencia + 3) < 1e-9);
+});
+
+test('bonificaciones vivas: minuto y marcador se encienden y apagan durante el partido', () => {
+  const min = { nombre: 'M', condicion: { tipo: 'minuto', desde: 75 }, efecto: propio({ definicion: 6 }) };
+  assert.equal(bonoDe(prepararEquipo(conBono(1, min)), 9, 'definicion'), 0);
+  const p = crearPartido({ local: conBono(1, min), visitante: conBono(2, null), semilla: 5 });
+  while (!p.terminado) {
+    const minuto = Math.min(90, Math.floor(p.estado.t / 60) + 1);
+    p.paso();
+    if (!p.terminado) assert.equal(p.estado.eq[0].jugadores[9].vivos.definicion ?? 0, minuto >= 75 ? 6 : 0);
+  }
+  assert.equal(p.estado.eventos.filter((e) => e.tipo === 'bonificacion').length, 1);
+  let vistas = 0;
+  for (let s = 1; s <= 10; s++) {
+    const perd = { nombre: 'R', condicion: { tipo: 'marcador', estado: 'perdiendo' }, efecto: propio({ compostura: 4 }) };
+    const q = crearPartido({ local: conBono(1, perd), visitante: conBono(2, null), semilla: s });
+    while (!q.terminado) {
+      const pierde = q.estado.marcador[0] < q.estado.marcador[1];
+      q.paso();
+      if (q.terminado) break;
+      assert.equal(q.estado.eq[0].jugadores[9].vivos.compostura ?? 0, pierde ? 4 : 0);
+      if (pierde) vistas++;
+    }
+  }
+  assert.ok(vistas > 0);
+});
+
+test('bonificaciones vivas: contra el rival resta, y se quita si su dueño sale', () => {
+  const freno = { nombre: 'F', condicion: { tipo: 'siempre' }, efecto: { tipo: 'atributos', objetivo: { tipo: 'rival', filtro: { linea: 'DEL' } }, atributos: { velocidad: -3 } } };
+  const local = conBono(1, freno);
+  const p = crearPartido({ local, visitante: conBono(2, null), semilla: 5 });
+  const antes = p.estado.eq[1].jugadores.map((j) => j.attrs.velocidad);
+  p.paso();
+  const comprobar = (resta) => p.estado.eq[1].jugadores.forEach((j, i) => {
+    assert.ok(Math.abs(j.attrs.velocidad - antes[i] + (j.linea === 'DEL' ? resta : 0)) < 1e-9);
+  });
+  comprobar(3);
+  assert.ok(p.estado.eq[0].jugadores.every((j) => !j.vivos.velocidad));
+  const sale = local.alineacion[9];
+  p.sustituir(0, 9, { ...sale, ficha: { ...sale.ficha, id: 'suplente', bonificaciones: [] } });
+  comprobar(0);
+});
