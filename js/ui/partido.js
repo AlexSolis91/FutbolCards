@@ -19,7 +19,8 @@ const ESPERA = { gol: 2900, parada: 1900, fuera: 1800, perdida: 900, avance: 900
 const ESPERA_SILENCIOSA = 600;
 
 export function pantallaPartido(app, { club, ir }) {
-  const rival = crearRivalPrueba(Date.now() % 1e9);
+  const titulares = new Set(club.tactica.alineacion.map((a) => a.uid));
+  const rival = crearRivalPrueba(Date.now() % 1e9, club.cartas.filter((c) => titulares.has(c.uid)).map((c) => c.ficha.id));
   // Táctica del partido (copia: lo que cambies aquí no toca tu alineación guardada).
   const tp = structuredClone(club.tactica);
   const local = definicionEquipo(club.nombre, club.cartas, tp);

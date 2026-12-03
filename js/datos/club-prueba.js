@@ -1,47 +1,9 @@
-// Club y rival de prueba con jugadores ficticios, hasta que lleguen los reales.
+// Club inicial y rival de los amistosos, los dos con jugadores reales.
 
 import { crearRng } from '../motor/rng.js';
 import { ORDEN_FORMACIONES, ORDEN_OFENSIVAS, ORDEN_DEFENSIVAS, rarezasDe } from '../motor/reglas.js';
 import { autoAlinear } from '../motor/alineacion.js';
-import { generarFicha } from './prueba.js';
 import { APROBADOS } from './jugadores/index.js';
-
-const NOMBRES = ['Mateo', 'Iker', 'Bruno', 'Thiago', 'Luca', 'Darío', 'Hugo', 'Enzo', 'Joaquín', 'Rafael', 'Tomás', 'Andrés',
-  'Nicolás', 'Marco', 'Pablo', 'Diego', 'Samuel', 'Gael', 'León', 'Iván', 'Óscar', 'Félix', 'Emilio', 'Simón'];
-const APELLIDOS = ['Valdés', 'Moreira', 'Castell', 'Ferraro', 'Duarte', 'Lemaire', 'Okafor', 'Brandt', 'Rossetti', 'Sandoval',
-  'Albino', 'Quiroga', 'Varela', 'Noguera', 'Bellini', 'Fontaine', 'Kruger', 'Salas', 'Medina', 'Ibarra', 'Peralta', 'Rivas',
-  'Cortés', 'Lindqvist'];
-
-// 24 cartas: 2 porteros y el resto repartido por roles.
-const ROLES_PLANTILLA = ['portero', 'portero', 'central', 'central', 'central', 'libero', 'lateral', 'lateral', 'carrilero',
-  'ancla', 'ancla', 'regista', 'regista', 'boxToBox', 'boxToBox', 'mediapunta', 'mediapunta', 'extremo', 'extremo',
-  'extremo', 'interior', 'falso9', 'delanteroArea', 'delanteroArea'];
-
-function rarezaAleatoria(rng) {
-  const r = rng();
-  if (r < 0.04) return 'legendario';
-  if (r < 0.12) return 'epico';
-  if (r < 0.35) return 'raro';
-  return 'comun';
-}
-
-// Apellidos distintos para el rival, para que la crónica no confunda jugadores.
-const APELLIDOS_RIVAL = ['Acosta', 'Bianchi', 'Carvalho', 'Dumont', 'Esposito', 'Fischer', 'Gallardo', 'Haas', 'Iriarte',
-  'Jansen', 'Kovač', 'Lombardi', 'Mendes', 'Navarro', 'Olsen', 'Pires', 'Quintero', 'Russo', 'Soler', 'Toledo', 'Urrutia',
-  'Vidal', 'Weber', 'Zamora'];
-
-export function crearPlantillaPrueba(semilla, prefijo = 'p') {
-  const rng = crearRng(semilla);
-  const nombres = [...NOMBRES].sort(() => rng() - 0.5);
-  const apellidos = [...(prefijo === 'p' ? APELLIDOS : APELLIDOS_RIVAL)].sort(() => rng() - 0.5);
-  return ROLES_PLANTILLA.map((rol, i) => {
-    const ficha = generarFicha(rng, rol, rng.entero(84, 92));
-    ficha.id = `${prefijo}${i + 1}`;
-    ficha.nombre = `${nombres[i % nombres.length]} ${apellidos[i % apellidos.length]}`;
-    ficha.prueba = true;
-    return { uid: ficha.id, ficha, rareza: rarezaAleatoria(rng) };
-  });
-}
 
 // Copias de jugadores reales para probar la Colección (6 de su rareza baja =
 // se puede subir a la alta). Se quitará cuando existan los sobres.
@@ -51,7 +13,7 @@ export function copiasDemo(fichas = APROBADOS) {
 }
 
 export function crearClubPrueba() {
-  const cartas = [...crearPlantillaPrueba(2026, 'p'), ...copiasDemo()];
+  const cartas = copiasDemo();
   const formacion = '4-3-3';
   const alineacion = autoAlinear(cartas, formacion);
   return {
@@ -62,9 +24,24 @@ export function crearClubPrueba() {
   };
 }
 
-export function crearRivalPrueba(semilla) {
+const JUGADORES_RIVAL = 20; // de campo; de ellos salen los 10 titulares
+
+// Rareza de una carta del rival: casi siempre la más baja de su jugador.
+function rarezaRival(rng, ficha) {
+  const propias = rarezasDe(ficha);
+  const r = rng();
+  return propias[Math.min(propias.length - 1, r < 0.7 ? 0 : r < 0.95 ? 1 : 2)];
+}
+
+// Rival al azar con jugadores reales. `excluidos`: ids de los titulares del
+// usuario, para que el mismo jugador no salga en los dos equipos.
+export function crearRivalPrueba(semilla, excluidos = []) {
   const rng = crearRng(semilla);
-  const cartas = crearPlantillaPrueba(semilla, 'r');
+  const fuera = new Set(excluidos);
+  const libres = APROBADOS.filter((j) => !fuera.has(j.id)).map((j) => ({ j, o: rng() })).sort((a, b) => a.o - b.o).map((x) => x.j);
+  const esPortero = (j) => j.roles[0] === 'portero';
+  const elegidos = [libres.find(esPortero), ...libres.filter((j) => !esPortero(j)).slice(0, JUGADORES_RIVAL)];
+  const cartas = elegidos.map((ficha) => ({ uid: `rival-${ficha.id}`, ficha, rareza: rarezaRival(rng, ficha) }));
   const formacion = rng.elegir(ORDEN_FORMACIONES);
   const alineacion = autoAlinear(cartas, formacion);
   return {

@@ -7,13 +7,14 @@ import { repararAlineacion } from '../motor/alineacion.js';
 
 const CLAVE = 'fc-club';
 
-// Pone al día un club guardado: fichas reales actualizadas desde el catálogo,
+// Pone al día un club guardado: quita las cartas de jugadores que no están en
+// el catálogo (los de ejemplo), fichas reales actualizadas desde el catálogo,
 // cada carta en una rareza que su jugador tenga (regla de 2 rarezas) y copias
 // de prueba de los jugadores aprobados que aún no tenga, y alineación válida.
 function actualizarClub(club) {
   const catalogo = new Map(JUGADORES.map((j) => [j.id, j]));
   const ajustar = (c) => {
-    const ficha = catalogo.get(c.ficha.id) ?? c.ficha;
+    const ficha = catalogo.get(c.ficha.id);
     const propias = rarezasDe(ficha);
     let rareza = c.rareza;
     if (!propias.includes(rareza)) {
@@ -21,7 +22,7 @@ function actualizarClub(club) {
     }
     return { ...c, ficha, rareza };
   };
-  club.cartas = club.cartas.map(ajustar);
+  club.cartas = club.cartas.filter((c) => catalogo.has(c.ficha.id)).map(ajustar);
   const tiene = new Set(club.cartas.map((c) => c.ficha.id));
   club.cartas.push(...copiasDemo(APROBADOS.filter((j) => !tiene.has(j.id))));
   // Alineaciones dañadas (p. ej. dos copias del mismo jugador en el campo).

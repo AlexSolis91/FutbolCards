@@ -44,7 +44,7 @@ Documento vivo: toda regla aprobada se anota aquí antes o junto con el código.
 ### Media por rareza
 
 - Cada jugador se define con sus atributos en su **rareza alta**; la rareza baja resta **6** a cada atributo.
-- Los jugadores ficticios de prueba (sin categoría) siguen en las 4 rarezas con base en Legendario.
+- Los jugadores ficticios (sin categoría, 4 rarezas) solo existen en las pruebas automáticas y las herramientas de equilibrio, no en el juego (2026-12-03).
 - **Techo: 96 de media base en Legendario** (rol natural). Cristiano Ronaldo, Messi, Pelé y Maradona son la cúspide del juego y comparten ese techo; nadie lo supera (prueba automática). Así ninguno de los cuatro queda "por encima" de otro.
 - El techo es de la media base: en el partido el encaje y las bonificaciones la suben o la bajan. Un crack mal usado (−5) puede quedar por debajo de otro jugador bien aprovechado (+6).
 - Ejemplo: Cristiano Ronaldo Épico 90, Legendario 96.
@@ -242,7 +242,7 @@ El usuario coloca a sus 11 jugadores en cualquiera de estas 24 casillas (arrastr
   - Pistas (en orden): We Are One (Ole Ola) → Drive (moa moa) → Made of Gold (Ibeyi & Pa Salieu) → vuelve a empezar.
 - **Fondos por pantalla**: `app.js` pone `data-pantalla` en el body. Mi Club usa `assets/fondos/club.webp` (estadio de día, con un velo más fuerte para leer el campo y los paneles). Temporadas usa `assets/fondos/temporadas.webp` (el estadio azul, antiguo fondo del inicio).
 - En cada pantalla, la flecha ← vuelve al lobby (desde el partido, a Temporadas). Los avisos y confirmaciones usan diálogos del juego (`js/ui/dialogo.js`), nunca los del navegador.
-- Club de prueba: además de los ficticios trae 6 copias Común de cada jugador real aprobado, para probar la subida de rango (se quitará con los sobres).
+- Club inicial: 6 copias de cada jugador real en su rareza más baja, para probar la subida de rango (se quitará con los sobres).
 - **Tema**: oscuro por defecto, claro con el botón ☀️/🌙. Se guarda en el navegador.
 - **Cartas**: marco y panel con el color de la rareza; media + puesto arriba a la izquierda, "C" si es capitán. Foto en `assets/jugadores/<nombre>-<rareza>.webp` (ej. `lionel-messi-legendario.webp`); sin foto se ven las iniciales.
 - **Alineación**:
@@ -253,7 +253,7 @@ El usuario coloca a sus 11 jugadores en cualquiera de estas 24 casillas (arrastr
   - Marcador, campo con el balón y la zona activa, crónica narrada y estadísticas (posesión, tiros, a puerta, goles esperados).
   - Velocidad x1/x2/x4 y "Simular resultado".
   - Cambio de táctica y hasta 5 sustituciones en vivo. Por defecto sale el más cansado y el banquillo se ordena por encaje en el puesto.
-- Los jugadores y el rival actuales son **ficticios** (`js/datos/club-prueba.js`) y el club se guarda en el navegador (`localStorage`) hasta que existan cuentas.
+- El club y el rival de los amistosos usan solo **jugadores reales** (`js/datos/club-prueba.js`); el rival nunca usa a tus titulares. El club se guarda en el navegador (`localStorage`) hasta que existan cuentas.
 
 ---
 

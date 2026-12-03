@@ -178,7 +178,7 @@ test('partido: cambio táctico y sustitución en vivo', () => {
 
 test('alineación: auto-alinear pone 11 distintos y un portero en la portería', async () => {
   const { autoAlinear } = await import('../js/motor/alineacion.js');
-  const { crearPlantillaPrueba } = await import('../js/datos/club-prueba.js');
+  const { crearPlantillaPrueba } = await import('./plantilla.mjs');
   const cartas = crearPlantillaPrueba(2026, 'p');
   for (const f of ORDEN_FORMACIONES) {
     const xi = autoAlinear(cartas, f);
@@ -240,7 +240,8 @@ test('colección: 6 copias suben a la siguiente rareza y consumen 5; la alineada
 
 test('alineación: un jugador no se repite en el campo y el banquillo muestra una carta por jugador', async () => {
   const { autoAlinear, banquillo } = await import('../js/motor/alineacion.js');
-  const { crearPlantillaPrueba, copiasDemo } = await import('../js/datos/club-prueba.js');
+  const { crearPlantillaPrueba } = await import('./plantilla.mjs');
+  const { copiasDemo } = await import('../js/datos/club-prueba.js');
   const { JUGADORES } = await import('../js/datos/jugadores/index.js');
   const cartas = [...crearPlantillaPrueba(7, 'p'), ...copiasDemo(JUGADORES)];
   for (const f of ORDEN_FORMACIONES) {
@@ -256,7 +257,8 @@ test('alineación: un jugador no se repite en el campo y el banquillo muestra un
 
 test('alineación: repararAlineacion arregla un once con el mismo jugador dos veces', async () => {
   const { autoAlinear, repararAlineacion } = await import('../js/motor/alineacion.js');
-  const { crearPlantillaPrueba, copiasDemo } = await import('../js/datos/club-prueba.js');
+  const { crearPlantillaPrueba } = await import('./plantilla.mjs');
+  const { copiasDemo } = await import('../js/datos/club-prueba.js');
   const { JUGADORES } = await import('../js/datos/jugadores/index.js');
   const cartas = [...crearPlantillaPrueba(7, 'p'), ...copiasDemo(JUGADORES)];
   const alineacion = autoAlinear(cartas, '4-4-2');
@@ -277,7 +279,7 @@ test('alineación: repararAlineacion arregla un once con el mismo jugador dos ve
 
 test('mover jugadores: casilla vacía, intercambio, banquillo y portería', async () => {
   const { autoAlinear, moverJugador, repararAlineacion } = await import('../js/motor/alineacion.js');
-  const { crearPlantillaPrueba } = await import('../js/datos/club-prueba.js');
+  const { crearPlantillaPrueba } = await import('./plantilla.mjs');
   const cartas = crearPlantillaPrueba(5, 'p');
   const al = autoAlinear(cartas, '4-4-2');
   const t = { formacion: '4-4-2', ofensiva: 'posesion', defensiva: 'bloqueMedio', capitan: al[9].uid, alineacion: al };
@@ -341,4 +343,39 @@ test('coherencia del catálogo: rarezas, medias, carta y bonificaciones de naci�
   // Una sola bonificación por nación (si no, esa selección suma el doble).
   const naciones = JUGADORES.flatMap((j) => j.bonificaciones.map((b) => b.condicion?.filtro?.nacion).filter(Boolean));
   assert.equal(new Set(naciones).size, naciones.length, 'hay dos bonificaciones para la misma nación');
+});
+
+test('club y rival: solo jugadores reales, once válido y sin jugadores repetidos entre los dos', async () => {
+  const { crearClubPrueba, crearRivalPrueba } = await import('../js/datos/club-prueba.js');
+  const { definicionEquipo } = await import('../js/motor/alineacion.js');
+  const { JUGADORES } = await import('../js/datos/jugadores/index.js');
+  const reales = new Set(JUGADORES.map((j) => j.id));
+  const club = crearClubPrueba();
+  const de = (e) => e.tactica.alineacion.map((a) => e.cartas.find((c) => c.uid === a.uid).ficha);
+  const mios = de(club).map((f) => f.id);
+  for (let i = 1; i <= 200; i++) {
+    const rival = crearRivalPrueba(i * 7919, mios);
+    for (const e of [club, rival]) {
+      assert.ok(e.cartas.every((c) => reales.has(c.ficha.id)));
+      const eq = prepararEquipo(definicionEquipo(e.nombre, e.cartas, e.tactica)); // no lanza
+      assert.equal(eq.jugadores.find((j) => j.casilla === 'POR').ficha.roles[0], 'portero');
+    }
+    assert.ok(de(rival).every((f) => !mios.includes(f.id)));
+  }
+});
+
+test('club guardado: al quitar los jugadores de ejemplo el once se completa con reales', async () => {
+  const { repararAlineacion, definicionEquipo, autoAlinear } = await import('../js/motor/alineacion.js');
+  const { copiasDemo } = await import('../js/datos/club-prueba.js');
+  const { crearPlantillaPrueba } = await import('./plantilla.mjs');
+  const viejas = crearPlantillaPrueba(2026, 'p');
+  for (const f of ORDEN_FORMACIONES) {
+    const al = autoAlinear(viejas, f);
+    const cartas = copiasDemo();
+    const { tactica } = repararAlineacion(cartas, { formacion: f, ofensiva: 'posesion', defensiva: 'bloqueMedio', capitan: al[3].uid, alineacion: al });
+    const eq = prepararEquipo(definicionEquipo('X', cartas, tactica));
+    assert.equal(eq.formacion, f);
+    assert.equal(eq.jugadores.find((j) => j.casilla === 'POR').ficha.roles[0], 'portero', f);
+    assert.ok(eq.jugadores.every((j) => j.casilla === 'POR' || j.ficha.roles[0] !== 'portero'), f);
+  }
 });

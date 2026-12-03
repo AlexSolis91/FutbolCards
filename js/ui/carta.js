@@ -24,11 +24,9 @@ export function rutaFoto(ficha, rareza) {
 // opciones: { ficha, rareza, media, etiqueta (POR, DC…), detalle, mini, capitan, seleccionada, onclick }
 export function crearCarta(o) {
   const foto = h('div', { class: 'foto' }, h('span', { class: 'iniciales' }, iniciales(o.ficha.nombre)));
-  if (!o.ficha.prueba) {
-    const img = h('img', { src: rutaFoto(o.ficha, o.rareza), alt: '', loading: 'lazy', decoding: 'async' });
-    img.addEventListener('error', () => img.remove());
-    foto.append(img);
-  }
+  const img = h('img', { src: rutaFoto(o.ficha, o.rareza), alt: '', loading: 'lazy', decoding: 'async' });
+  img.addEventListener('error', () => img.remove());
+  foto.append(img);
   // Media y capitán van abajo de la foto: arriba tapaban la cara del jugador.
   foto.append(
     h('div', { class: 'media' }, h('b', {}, o.media ?? '—'), o.etiqueta ? h('small', {}, o.etiqueta) : null),
