@@ -1,5 +1,5 @@
 // Franco Baresi. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Mejor líbero del juego; como
+// Atributos en Legendario (Épico resta 6). Líbero detrás de Beckenbauer (95); como
 // central, por debajo de Maldini (94) y Ramos (92).
 export default {
   id: 'franco-baresi',
@@ -22,7 +22,7 @@ export default {
   },
   bonificaciones: [
     {
-      nombre: 'El Káiser de Milán',
+      nombre: 'Piscinin',
       descripcion: 'Si juega de Líbero o Central: él gana +3 Anticipación y +2 Entrada.',
       condicion: { tipo: 'rol', roles: ['libero', 'central'] },
       efecto: { tipo: 'atributos', objetivo: { tipo: 'propio' }, atributos: { anticipacion: 3, entrada: 2 } },
