@@ -46,6 +46,7 @@ import petrCech from './petr-cech.js';
 import marcelo from './marcelo.js';
 import lautaroMartinez from './lautaro-martinez.js';
 import matthijsDeLigt from './matthijs-de-ligt.js';
+import marcoVanBasten from './marco-van-basten.js';
 
-export const JUGADORES = [cristianoRonaldo, lionelMessi, pele, diegoMaradona, zinedineZidane, paoloMaldini, gianluigiBuffon, ronaldinho, thierryHenry, kaka, edgarDavids, lotharMatthaus, rafaelMarquez, manuelNeuer, xaviHernandez, toniKroos, lukaModric, andreaPirlo, robertoCarlos, ronaldoNazario, sergioRamos, daniAlves, davidBeckham, frankRijkaard, ruudGullit, alessandroNesta, francescoTotti, fabioCannavaro, neymarJr, andresIniesta, luisFigo, andriyShevchenko, angelDiMaria, michelPlatini, cafu, guillermoFranco, andrePierreGignac, nahuelGuzman, raulGonzalez, francoBaresi, franzBeckenbauer, robertLewandowski, petrCech, marcelo, lautaroMartinez, matthijsDeLigt];
+export const JUGADORES = [cristianoRonaldo, lionelMessi, pele, diegoMaradona, zinedineZidane, paoloMaldini, gianluigiBuffon, ronaldinho, thierryHenry, kaka, edgarDavids, lotharMatthaus, rafaelMarquez, manuelNeuer, xaviHernandez, toniKroos, lukaModric, andreaPirlo, robertoCarlos, ronaldoNazario, sergioRamos, daniAlves, davidBeckham, frankRijkaard, ruudGullit, alessandroNesta, francescoTotti, fabioCannavaro, neymarJr, andresIniesta, luisFigo, andriyShevchenko, angelDiMaria, michelPlatini, cafu, guillermoFranco, andrePierreGignac, nahuelGuzman, raulGonzalez, francoBaresi, franzBeckenbauer, robertLewandowski, petrCech, marcelo, lautaroMartinez, matthijsDeLigt, marcoVanBasten];
 export const APROBADOS = JUGADORES.filter((j) => j.estado === 'aprobada');
