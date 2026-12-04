@@ -1,6 +1,6 @@
 // André-Pierre Gignac. Categoría Base: solo Común y Raro (ídolo de Tigres,
 // finalista de la Euro 2016). Atributos en Raro (Común resta 6). Un punto por
-// encima de Guillermo Franco (81) y por debajo del Raro de las Figuras (83).
+// encima de Suazo (81,35) y Franco (80), por debajo del Raro de las Figuras.
 export default {
   id: 'andre-pierre-gignac',
   nombre: 'André-Pierre Gignac',
