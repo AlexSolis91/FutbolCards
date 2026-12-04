@@ -1,5 +1,5 @@
 // Lucas Lobos. Categoría Base: solo Común y Raro (una sola bonificación).
-// Atributos en Raro (Común resta 6). A la par de los otros Base (81).
+// Atributos en Raro (Común resta 6). Por debajo de Gignac (82).
 export default {
   id: 'lucas-lobos',
   nombre: 'Lucas Lobos',
@@ -12,8 +12,8 @@ export default {
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-12-03)
   atributos: {
     definicion: 78, cabeza: 60, tiroLejano: 78,
-    paseCorto: 81, paseLargo: 77, vision: 82, centros: 77,
-    regate: 82, control: 81,
+    paseCorto: 80, paseLargo: 77, vision: 81, centros: 77,
+    regate: 81, control: 80,
     entrada: 46, marcaje: 38, anticipacion: 64,
     velocidad: 76, resistencia: 76, fuerza: 64, salto: 62,
     posicionamiento: 76, compostura: 77,

@@ -1,6 +1,5 @@
-// Nahuel Guzmán. Categoría Base: solo Común y Raro (ídolo de Tigres).
-// Atributos en Raro (Común resta 6). Primer portero Base: muy por debajo de
-// Buffon y Neuer (Estrella, 94), al nivel de los Base de campo (81–82).
+// Nahuel Guzmán. Categoría Base: solo Común y Raro.
+// Atributos en Raro (Común resta 6). Por debajo de Gignac (82).
 export default {
   id: 'nahuel-guzman',
   nombre: 'Nahuel Guzmán',
@@ -18,7 +17,7 @@ export default {
     entrada: 25, marcaje: 20, anticipacion: 76,
     velocidad: 62, resistencia: 70, fuerza: 80, salto: 82,
     posicionamiento: 80, compostura: 82,
-    reflejos: 84, colocacion: 80, juegoAereo: 82, juegoPie: 76,
+    reflejos: 83, colocacion: 79, juegoAereo: 81, juegoPie: 75,
   },
   bonificaciones: [
     {

@@ -14,9 +14,9 @@ export default {
     definicion: 72, cabeza: 82, tiroLejano: 76,
     paseCorto: 84, paseLargo: 80, vision: 80, centros: 66,
     regate: 74, control: 82,
-    entrada: 88, marcaje: 86, anticipacion: 90,
+    entrada: 89, marcaje: 87, anticipacion: 91,
     velocidad: 76, resistencia: 88, fuerza: 88, salto: 82,
-    posicionamiento: 88, compostura: 86,
+    posicionamiento: 89, compostura: 86,
     reflejos: 10, colocacion: 10, juegoAereo: 12, juegoPie: 25,
   },
   bonificaciones: [

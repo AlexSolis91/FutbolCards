@@ -36,6 +36,7 @@ Documento vivo: toda regla aprobada se anota aquí antes o junto con el código.
   - **Figura** = gran jugador sin ese nivel; su techo es Épico (~88–89) y siempre queda por debajo del Legendario más bajo.
   - La carta muestra la media de su primer puesto, así que el primer puesto de cada ficha es su mejor puesto.
   - Una sola bonificación por nación: si no, esa selección suma el doble.
+  - **Futbol mexicano** (2026-12-03): Gignac, Cabinho y Cardozo son la cúspide; los demás jugadores del futbol mexicano van por debajo de los tres.
   - **Reajuste permitido** (2026-12-03): al entrar un jugador nuevo se pueden subir o bajar las medias de los que ya están, para que el orden sea coherente. Cada cambio se informa al usuario.
   - Cambios de esa revisión: Kaká pasó de Figura a Estrella (Épico y Legendario, 93); Beckham pasó de Estrella a Figura (Común, Raro y Épico, 88); Ronaldinho muestra su mejor puesto (Mediapunta, 95); la segunda bonificación de Buffon dejó de ser por nación (Italia ya tenía Azzurri de Maldini).
 - Sobres (cuando existan): la rareza de cada carta sale con las probabilidades de la tabla y luego se elige un jugador que exista en esa rareza. Por eso un Legendario solo puede ser una Estrella.

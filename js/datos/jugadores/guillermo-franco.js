@@ -1,6 +1,5 @@
-// Guillermo Franco. Categoría Base: solo Común y Raro (ídolo del Monterrey,
-// mundialista con México). Atributos en Raro (Común resta 6). Primer jugador
-// Base del juego: muy por debajo de Shevchenko (Figura, 89) como delantero.
+// Guillermo Franco. Categoría Base: solo Común y Raro.
+// Atributos en Raro (Común resta 6). Por debajo de Gignac (82) y Suazo (80).
 export default {
   id: 'guillermo-franco',
   nombre: 'Guillermo Franco',
@@ -12,12 +11,12 @@ export default {
   pieMalo: 3,
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-11-26)
   atributos: {
-    definicion: 81, cabeza: 81, tiroLejano: 72,
+    definicion: 80, cabeza: 80, tiroLejano: 72,
     paseCorto: 74, paseLargo: 64, vision: 70, centros: 62,
     regate: 74, control: 76,
     entrada: 42, marcaje: 32, anticipacion: 66,
-    velocidad: 74, resistencia: 80, fuerza: 81, salto: 80,
-    posicionamiento: 79, compostura: 77,
+    velocidad: 74, resistencia: 80, fuerza: 80, salto: 80,
+    posicionamiento: 78, compostura: 76,
     reflejos: 10, colocacion: 10, juegoAereo: 10, juegoPie: 20,
   },
   bonificaciones: [
