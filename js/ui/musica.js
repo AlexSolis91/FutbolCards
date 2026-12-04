@@ -10,6 +10,7 @@ export const PISTAS = [
   { titulo: 'On Our Way — The Royal Concept', archivo: 'assets/audio/musica/on-our-way.mp3' },
   { titulo: 'Get Down — Amplify Dot', archivo: 'assets/audio/musica/get-down.mp3' },
   { titulo: 'Runnin’ — David Dallas', archivo: 'assets/audio/musica/runnin.mp3' },
+  { titulo: 'Supercut — Lorde', archivo: 'assets/audio/musica/supercut.mp3' },
 ];
 
 const CLAVE = 'fc-musica';
