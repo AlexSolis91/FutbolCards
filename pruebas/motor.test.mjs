@@ -332,14 +332,14 @@ test('coherencia del catálogo: rarezas, medias, carta y bonificaciones de naci�
     assert.equal(t.rareza === 'legendario', j.categoria === 'estrella', `${j.id}: categoría y rareza máxima no cuadran`);
     (t.rareza === 'legendario' ? legendarios : sinLegendario).push({ id: j.id, mejor });
   }
-  // El 96 es solo de la cúspide (Cristiano, Messi, Pelé y Maradona).
-  const cuspide = new Set(['cristiano-ronaldo', 'lionel-messi', 'pele', 'diego-maradona']);
+  // El 99 es solo de la cúspide (Cristiano, Messi y Pelé); Maradona, 98.
+  const cuspide = new Set(['cristiano-ronaldo', 'lionel-messi', 'pele']);
   for (const x of legendarios) {
-    assert.equal(Math.round(x.mejor) === 96, cuspide.has(x.id), `${x.id}: el 96 es solo de la cúspide (${x.mejor.toFixed(1)})`);
+    assert.equal(Math.round(x.mejor) === 99, cuspide.has(x.id), `${x.id}: el 99 es solo de la cúspide (${x.mejor.toFixed(1)})`);
   }
-  // Nadie sin Legendario tiene más media máxima que el peor Legendario.
-  const minLeg = Math.min(...legendarios.map((x) => x.mejor));
-  for (const x of sinLegendario) assert.ok(x.mejor < minLeg, `${x.id} (${x.mejor.toFixed(1)}) supera a un Legendario (${minLeg.toFixed(1)})`);
+  assert.equal(Math.round(legendarios.find((x) => x.id === 'diego-maradona').mejor), 98);
+  // (Se compara solo por posición desde 2026-12-04: una Figura puede superar
+  // a una Estrella de otra posición.)
   // Una sola bonificación por nación (si no, esa selección suma el doble).
   const naciones = JUGADORES.flatMap((j) => j.bonificaciones.map((b) => b.condicion?.filtro?.nacion).filter(Boolean));
   assert.equal(new Set(naciones).size, naciones.length, 'hay dos bonificaciones para la misma nación');

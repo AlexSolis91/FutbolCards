@@ -1,5 +1,5 @@
 // Zinedine Zidane. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'zinedine-zidane',
   nombre: 'Zinedine Zidane',
@@ -11,12 +11,12 @@ export default {
   pieMalo: 5,
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-11-24)
   atributos: {
-    definicion: 86, cabeza: 85, tiroLejano: 88,
-    paseCorto: 95, paseLargo: 92, vision: 96, centros: 84,
-    regate: 94, control: 99,
-    entrada: 60, marcaje: 52, anticipacion: 78,
-    velocidad: 80, resistencia: 84, fuerza: 86, salto: 84,
-    posicionamiento: 85, compostura: 98,
+    definicion: 88, cabeza: 87, tiroLejano: 90,
+    paseCorto: 97, paseLargo: 94, vision: 99, centros: 86,
+    regate: 96, control: 99,
+    entrada: 62, marcaje: 54, anticipacion: 80,
+    velocidad: 82, resistencia: 86, fuerza: 88, salto: 86,
+    posicionamiento: 87, compostura: 99,
     reflejos: 10, colocacion: 10, juegoAereo: 12, juegoPie: 25,
   },
   bonificaciones: [

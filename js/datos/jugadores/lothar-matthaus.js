@@ -1,5 +1,5 @@
 // Lothar Matthäus. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'lothar-matthaus',
   nombre: 'Lothar Matthäus',
@@ -11,12 +11,12 @@ export default {
   pieMalo: 4,
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-11-24)
   atributos: {
-    definicion: 84, cabeza: 80, tiroLejano: 94,
-    paseCorto: 92, paseLargo: 92, vision: 91, centros: 80,
-    regate: 86, control: 90,
-    entrada: 92, marcaje: 88, anticipacion: 94,
-    velocidad: 84, resistencia: 97, fuerza: 90, salto: 80,
-    posicionamiento: 93, compostura: 93,
+    definicion: 86, cabeza: 82, tiroLejano: 96,
+    paseCorto: 94, paseLargo: 94, vision: 93, centros: 82,
+    regate: 88, control: 92,
+    entrada: 94, marcaje: 90, anticipacion: 96,
+    velocidad: 86, resistencia: 99, fuerza: 92, salto: 82,
+    posicionamiento: 95, compostura: 95,
     reflejos: 10, colocacion: 10, juegoAereo: 12, juegoPie: 25,
   },
   bonificaciones: [

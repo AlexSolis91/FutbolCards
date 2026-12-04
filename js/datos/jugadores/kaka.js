@@ -12,12 +12,12 @@ export default {
   pieMalo: 3,
   estado: 'aprobada', // publicada 2026-11-24; Estrella desde 2026-11-25
   atributos: {
-    definicion: 90, cabeza: 72, tiroLejano: 90,
-    paseCorto: 92, paseLargo: 86, vision: 93, centros: 80,
-    regate: 94, control: 93,
-    entrada: 45, marcaje: 40, anticipacion: 70,
-    velocidad: 95, resistencia: 88, fuerza: 78, salto: 72,
-    posicionamiento: 90, compostura: 92,
+    definicion: 92, cabeza: 74, tiroLejano: 92,
+    paseCorto: 94, paseLargo: 88, vision: 95, centros: 82,
+    regate: 96, control: 95,
+    entrada: 47, marcaje: 42, anticipacion: 72,
+    velocidad: 97, resistencia: 90, fuerza: 80, salto: 74,
+    posicionamiento: 92, compostura: 94,
     reflejos: 10, colocacion: 10, juegoAereo: 10, juegoPie: 20,
   },
   bonificaciones: [

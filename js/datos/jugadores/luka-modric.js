@@ -1,5 +1,5 @@
 // Luka Modrić. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'luka-modric',
   nombre: 'Luka Modrić',
@@ -11,12 +11,12 @@ export default {
   pieMalo: 4,
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-11-25)
   atributos: {
-    definicion: 76, cabeza: 60, tiroLejano: 88,
-    paseCorto: 95, paseLargo: 92, vision: 94, centros: 88,
-    regate: 92, control: 95,
-    entrada: 78, marcaje: 70, anticipacion: 88,
-    velocidad: 76, resistencia: 94, fuerza: 66, salto: 62,
-    posicionamiento: 88, compostura: 94,
+    definicion: 78, cabeza: 62, tiroLejano: 90,
+    paseCorto: 97, paseLargo: 94, vision: 96, centros: 90,
+    regate: 94, control: 97,
+    entrada: 80, marcaje: 72, anticipacion: 90,
+    velocidad: 78, resistencia: 96, fuerza: 68, salto: 64,
+    posicionamiento: 90, compostura: 96,
     reflejos: 10, colocacion: 10, juegoAereo: 10, juegoPie: 25,
   },
   bonificaciones: [

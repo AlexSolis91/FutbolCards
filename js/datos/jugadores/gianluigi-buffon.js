@@ -1,5 +1,5 @@
 // Gianluigi Buffon. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'gianluigi-buffon',
   nombre: 'Gianluigi Buffon',
@@ -17,7 +17,7 @@ export default {
     entrada: 25, marcaje: 20, anticipacion: 80,
     velocidad: 65, resistencia: 75, fuerza: 85, salto: 88,
     posicionamiento: 90, compostura: 96,
-    reflejos: 97, colocacion: 96, juegoAereo: 94, juegoPie: 82,
+    reflejos: 99, colocacion: 99, juegoAereo: 99, juegoPie: 87,
   },
   bonificaciones: [
     {

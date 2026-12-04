@@ -12,12 +12,12 @@ export default {
   pieMalo: 4,
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-12-03)
   atributos: {
-    definicion: 74, cabeza: 80, tiroLejano: 84,
-    paseCorto: 94, paseLargo: 95, vision: 86, centros: 76,
-    regate: 86, control: 90,
-    entrada: 92, marcaje: 92, anticipacion: 97,
-    velocidad: 82, resistencia: 88, fuerza: 82, salto: 80,
-    posicionamiento: 96, compostura: 98,
+    definicion: 77, cabeza: 83, tiroLejano: 87,
+    paseCorto: 99, paseLargo: 98, vision: 89, centros: 79,
+    regate: 89, control: 93,
+    entrada: 95, marcaje: 95, anticipacion: 99,
+    velocidad: 85, resistencia: 91, fuerza: 85, salto: 83,
+    posicionamiento: 99, compostura: 99,
     reflejos: 10, colocacion: 10, juegoAereo: 12, juegoPie: 25,
   },
   bonificaciones: [

@@ -1,5 +1,5 @@
 // Manuel Neuer. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'manuel-neuer',
   nombre: 'Manuel Neuer',
@@ -17,7 +17,7 @@ export default {
     entrada: 35, marcaje: 25, anticipacion: 90,
     velocidad: 75, resistencia: 78, fuerza: 86, salto: 86,
     posicionamiento: 90, compostura: 94,
-    reflejos: 95, colocacion: 94, juegoAereo: 91, juegoPie: 96,
+    reflejos: 98, colocacion: 98, juegoAereo: 95, juegoPie: 99,
   },
   bonificaciones: [
     {

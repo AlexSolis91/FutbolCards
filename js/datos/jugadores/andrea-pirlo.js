@@ -1,5 +1,5 @@
 // Andrea Pirlo. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'andrea-pirlo',
   nombre: 'Andrea Pirlo',
@@ -11,12 +11,12 @@ export default {
   pieMalo: 4,
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-11-25)
   atributos: {
-    definicion: 74, cabeza: 58, tiroLejano: 90,
-    paseCorto: 95, paseLargo: 96, vision: 95, centros: 88,
-    regate: 82, control: 94,
-    entrada: 62, marcaje: 56, anticipacion: 88,
-    velocidad: 62, resistencia: 80, fuerza: 66, salto: 60,
-    posicionamiento: 88, compostura: 93,
+    definicion: 76, cabeza: 60, tiroLejano: 92,
+    paseCorto: 97, paseLargo: 98, vision: 97, centros: 90,
+    regate: 84, control: 96,
+    entrada: 64, marcaje: 58, anticipacion: 90,
+    velocidad: 64, resistencia: 82, fuerza: 68, salto: 62,
+    posicionamiento: 90, compostura: 95,
     reflejos: 10, colocacion: 10, juegoAereo: 10, juegoPie: 25,
   },
   bonificaciones: [

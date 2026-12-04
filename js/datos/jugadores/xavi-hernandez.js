@@ -1,5 +1,5 @@
 // Xavi Hernández. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'xavi-hernandez',
   nombre: 'Xavi Hernández',
@@ -11,12 +11,12 @@ export default {
   pieMalo: 4,
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-11-24)
   atributos: {
-    definicion: 74, cabeza: 60, tiroLejano: 80,
-    paseCorto: 99, paseLargo: 90, vision: 95, centros: 82,
-    regate: 86, control: 96,
-    entrada: 62, marcaje: 58, anticipacion: 88,
-    velocidad: 72, resistencia: 90, fuerza: 64, salto: 60,
-    posicionamiento: 90, compostura: 95,
+    definicion: 76, cabeza: 62, tiroLejano: 82,
+    paseCorto: 99, paseLargo: 92, vision: 99, centros: 84,
+    regate: 88, control: 98,
+    entrada: 64, marcaje: 60, anticipacion: 90,
+    velocidad: 74, resistencia: 92, fuerza: 66, salto: 62,
+    posicionamiento: 92, compostura: 97,
     reflejos: 10, colocacion: 10, juegoAereo: 10, juegoPie: 25,
   },
   bonificaciones: [

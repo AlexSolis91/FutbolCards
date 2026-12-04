@@ -33,7 +33,7 @@ Documento vivo: toda regla aprobada se anota aquí antes o junto con el código.
 - El usuario manda 2 fotos por jugador (3 si tiene 3 rarezas), en orden de rareza baja a alta.
 - **Coherencia del catálogo** (revisión del 2026-11-25, con prueba automática):
   - **Estrella** = Balón de Oro o leyenda absoluta de su puesto; es la única categoría que llega a Legendario (90–96).
-  - **Figura** = gran jugador sin ese nivel; su techo es Épico (~88–89) y siempre queda por debajo del Legendario más bajo.
+  - **Figura** = gran jugador sin ese nivel; su techo es Épico (~88–89) y queda por debajo de las Estrellas de su misma posición.
   - La carta muestra la media de su primer puesto, así que el primer puesto de cada ficha es su mejor puesto.
   - Una sola bonificación por nación: si no, esa selección suma el doble.
   - **Futbol mexicano** (2026-12-03): Gignac, Cabinho y Cardozo son la cúspide; los demás jugadores del futbol mexicano van por debajo de los tres.
@@ -47,9 +47,9 @@ Documento vivo: toda regla aprobada se anota aquí antes o junto con el código.
 
 - Cada jugador se define con sus atributos en su **rareza alta**; la rareza baja resta **6** a cada atributo.
 - Los jugadores ficticios (sin categoría, 4 rarezas) solo existen en las pruebas automáticas y las herramientas de equilibrio, no en el juego (2026-12-03).
-- **Techo: 96 de media base en Legendario** (rol natural). Cristiano Ronaldo, Messi, Pelé y Maradona son la cúspide del juego y comparten ese techo; nadie lo supera (prueba automática). Así ninguno de los cuatro queda "por encima" de otro.
+- **Escala** (2026-12-04, sustituye al techo de 96): Cristiano Ronaldo, Messi y Pelé son la cúspide con **99** de media base en Legendario; Maradona, **98**. El mejor de cada posición queda en **97–98** (Beckenbauer y Neuer 98; Maldini, Baresi, Buffon, Zidane, Cruyff, Ronaldinho y Ronaldo Nazário 97) y el resto se ordena **dentro de su posición**: los jugadores se comparan solo con los de su mismo rol o posición, nunca con otras posiciones. Figuras y Base no cambiaron en el reajuste.
 - El techo es de la media base: en el partido el encaje y las bonificaciones la suben o la bajan. Un crack mal usado (−5) puede quedar por debajo de otro jugador bien aprovechado (+6).
-- Ejemplo: Cristiano Ronaldo Épico 90, Legendario 96.
+- Ejemplo: Cristiano Ronaldo Épico 93, Legendario 99.
 
 ### Fichas de jugadores reales
 

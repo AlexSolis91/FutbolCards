@@ -1,5 +1,5 @@
 // Ronaldinho. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'ronaldinho',
   nombre: 'Ronaldinho',
@@ -11,12 +11,12 @@ export default {
   pieMalo: 4,
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-11-24)
   atributos: {
-    definicion: 88, cabeza: 66, tiroLejano: 90,
-    paseCorto: 93, paseLargo: 88, vision: 95, centros: 90,
-    regate: 98, control: 98,
-    entrada: 35, marcaje: 30, anticipacion: 65,
-    velocidad: 90, resistencia: 80, fuerza: 80, salto: 72,
-    posicionamiento: 88, compostura: 94,
+    definicion: 90, cabeza: 68, tiroLejano: 92,
+    paseCorto: 95, paseLargo: 90, vision: 98, centros: 92,
+    regate: 99, control: 99,
+    entrada: 37, marcaje: 32, anticipacion: 67,
+    velocidad: 92, resistencia: 82, fuerza: 82, salto: 74,
+    posicionamiento: 90, compostura: 96,
     reflejos: 10, colocacion: 10, juegoAereo: 10, juegoPie: 22,
   },
   bonificaciones: [

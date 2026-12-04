@@ -1,5 +1,5 @@
 // Ruud Gullit. Categoría Estrella: solo Épico y Legendario (Balón de Oro 1987).
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'ruud-gullit',
   nombre: 'Ruud Gullit',
@@ -11,12 +11,12 @@ export default {
   pieMalo: 4,
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-11-25)
   atributos: {
-    definicion: 88, cabeza: 90, tiroLejano: 88,
-    paseCorto: 92, paseLargo: 86, vision: 94, centros: 82,
-    regate: 92, control: 93,
-    entrada: 78, marcaje: 70, anticipacion: 84,
-    velocidad: 88, resistencia: 90, fuerza: 94, salto: 88,
-    posicionamiento: 89, compostura: 93,
+    definicion: 90, cabeza: 92, tiroLejano: 90,
+    paseCorto: 94, paseLargo: 88, vision: 96, centros: 84,
+    regate: 94, control: 95,
+    entrada: 80, marcaje: 72, anticipacion: 86,
+    velocidad: 90, resistencia: 92, fuerza: 96, salto: 90,
+    posicionamiento: 91, compostura: 95,
     reflejos: 10, colocacion: 10, juegoAereo: 12, juegoPie: 25,
   },
   bonificaciones: [

@@ -1,5 +1,5 @@
 // Toni Kroos. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'toni-kroos',
   nombre: 'Toni Kroos',
@@ -11,12 +11,12 @@ export default {
   pieMalo: 5,
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-11-24)
   atributos: {
-    definicion: 78, cabeza: 66, tiroLejano: 90,
-    paseCorto: 96, paseLargo: 96, vision: 91, centros: 88,
-    regate: 80, control: 93,
-    entrada: 68, marcaje: 62, anticipacion: 86,
-    velocidad: 66, resistencia: 86, fuerza: 76, salto: 66,
-    posicionamiento: 88, compostura: 95,
+    definicion: 80, cabeza: 68, tiroLejano: 92,
+    paseCorto: 98, paseLargo: 98, vision: 93, centros: 90,
+    regate: 82, control: 95,
+    entrada: 70, marcaje: 64, anticipacion: 88,
+    velocidad: 68, resistencia: 88, fuerza: 78, salto: 68,
+    posicionamiento: 90, compostura: 97,
     reflejos: 10, colocacion: 10, juegoAereo: 10, juegoPie: 25,
   },
   bonificaciones: [

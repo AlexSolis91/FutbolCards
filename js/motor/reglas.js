@@ -53,10 +53,11 @@ export function rarezasDe(ficha) {
   return ficha?.rarezas ?? CATEGORIAS[ficha?.categoria]?.rarezas ?? ORDEN_RAREZAS;
 }
 export const COPIAS_PARA_MEJORAR = 5;
-// Techo de la media base (rol natural, Legendario). Cristiano Ronaldo, Messi,
-// Pelé y Maradona son la cúspide y comparten este techo; nadie lo supera.
+// Techo de la media base (rol natural, Legendario), 2026-12-04: Cristiano,
+// Messi y Pelé son la cúspide (99); Maradona, 98; el mejor de cada posición,
+// 97–98. Los demás se ordenan dentro de su posición.
 // El encaje y las bonificaciones sí pueden subir o bajar la media en el partido.
-export const MEDIA_MAXIMA_LEGENDARIO = 96;
+export const MEDIA_MAXIMA_LEGENDARIO = 99;
 export const JUGADORES_POR_SOBRE = 3;
 
 // ---------------------------------------------------------------- Roles

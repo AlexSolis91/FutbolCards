@@ -1,5 +1,5 @@
 // Paolo Maldini. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'paolo-maldini',
   nombre: 'Paolo Maldini',
@@ -11,12 +11,12 @@ export default {
   pieMalo: 5,
   estado: 'aprobada', // publicada directamente (2026-11-24)
   atributos: {
-    definicion: 50, cabeza: 85, tiroLejano: 55,
-    paseCorto: 84, paseLargo: 82, vision: 78, centros: 80,
-    regate: 76, control: 84,
-    entrada: 97, marcaje: 97, anticipacion: 97,
-    velocidad: 88, resistencia: 90, fuerza: 86, salto: 88,
-    posicionamiento: 96, compostura: 95,
+    definicion: 53, cabeza: 88, tiroLejano: 58,
+    paseCorto: 87, paseLargo: 85, vision: 81, centros: 83,
+    regate: 79, control: 87,
+    entrada: 99, marcaje: 99, anticipacion: 99,
+    velocidad: 91, resistencia: 93, fuerza: 89, salto: 95,
+    posicionamiento: 99, compostura: 98,
     reflejos: 12, colocacion: 12, juegoAereo: 15, juegoPie: 30,
   },
   bonificaciones: [

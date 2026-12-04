@@ -1,5 +1,5 @@
 // Thierry Henry. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'thierry-henry',
   nombre: 'Thierry Henry',
@@ -11,12 +11,12 @@ export default {
   pieMalo: 4,
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-11-24)
   atributos: {
-    definicion: 95, cabeza: 76, tiroLejano: 86,
-    paseCorto: 86, paseLargo: 78, vision: 86, centros: 84,
-    regate: 92, control: 93,
-    entrada: 38, marcaje: 30, anticipacion: 66,
-    velocidad: 97, resistencia: 86, fuerza: 82, salto: 80,
-    posicionamiento: 92, compostura: 92,
+    definicion: 97, cabeza: 78, tiroLejano: 88,
+    paseCorto: 88, paseLargo: 80, vision: 88, centros: 86,
+    regate: 94, control: 95,
+    entrada: 40, marcaje: 32, anticipacion: 68,
+    velocidad: 99, resistencia: 88, fuerza: 84, salto: 82,
+    posicionamiento: 94, compostura: 94,
     reflejos: 10, colocacion: 10, juegoAereo: 10, juegoPie: 20,
   },
   bonificaciones: [

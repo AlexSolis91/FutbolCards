@@ -1,5 +1,5 @@
 // Ronaldo Nazário. Categoría Estrella: solo Épico y Legendario.
-// Atributos en Legendario (Épico resta 6). Por debajo del techo de 96.
+// Atributos en Legendario (Épico resta 6). Ver la escala en docs/reglas.md.
 export default {
   id: 'ronaldo-nazario',
   nombre: 'Ronaldo Nazário',
@@ -11,12 +11,12 @@ export default {
   pieMalo: 4,
   estado: 'aprobada', // publicada directamente por indicación del usuario (2026-11-25)
   atributos: {
-    definicion: 97, cabeza: 86, tiroLejano: 86,
-    paseCorto: 82, paseLargo: 70, vision: 82, centros: 70,
-    regate: 97, control: 95,
-    entrada: 30, marcaje: 22, anticipacion: 70,
-    velocidad: 97, resistencia: 80, fuerza: 90, salto: 76,
-    posicionamiento: 95, compostura: 95,
+    definicion: 99, cabeza: 88, tiroLejano: 88,
+    paseCorto: 84, paseLargo: 72, vision: 84, centros: 72,
+    regate: 99, control: 97,
+    entrada: 32, marcaje: 24, anticipacion: 72,
+    velocidad: 99, resistencia: 82, fuerza: 92, salto: 78,
+    posicionamiento: 97, compostura: 97,
     reflejos: 10, colocacion: 10, juegoAereo: 10, juegoPie: 20,
   },
   bonificaciones: [
