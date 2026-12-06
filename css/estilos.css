@@ -325,6 +325,17 @@ body.en-lobby main { max-width: none; }
 .bonos { margin: 14px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
 .bonos .capitan-bono b { color: #eab308; }
 
+/* Habilidades en el panel del jugador (Mi Club) */
+.habilidades { margin-top: 16px; }
+.habilidades h3 { margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--texto); opacity: .7; }
+.habilidades .bonos { margin-top: 8px; gap: 10px; }
+.habilidades .bonos li > b { margin-right: 8px; }
+.habilidades .texto-bono { display: block; margin-top: 2px; opacity: .85; }
+.estado-bono { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.estado-bono.activa { background: color-mix(in srgb, #22c55e 22%, transparent); color: #22c55e; }
+.estado-bono.inactiva { background: color-mix(in srgb, #9ca3af 18%, transparent); color: #9ca3af; }
+.estado-bono.partido { background: color-mix(in srgb, #38bdf8 22%, transparent); color: #38bdf8; }
+
 /* ------------------------------------------------------------ Alineación */
 .alineacion { display: grid; gap: 16px; grid-template-columns: 1fr; }
 .campo {

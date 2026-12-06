@@ -11,9 +11,33 @@ import {
   PUESTOS, ROLES, ATRIBUTOS, ATRIBUTOS_PORTERO, LISTA_ATRIBUTOS, ORDEN_RAREZAS,
 } from '../motor/reglas.js';
 import { prepararEquipo } from '../motor/encaje.js';
+import { esViva } from '../motor/bonificaciones.js';
 import {
   alinearEnCasillas, cambiarFormacion, definicionEquipo, valorEnPuesto, banquillo, moverJugador,
 } from '../motor/alineacion.js';
+
+// Habilidades del jugador seleccionado: sus bonificaciones y la de capitán,
+// cada una con su estado en la alineación actual. Las que dependen del
+// marcador, del minuto o del rival solo se deciden durante el partido.
+function habilidades(ficha, jugador, equipo) {
+  const activas = new Set(equipo.bonificaciones.filter((b) => b.jugador === jugador.id).map((b) => b.nombre));
+  const estado = (b, esCapitan) => {
+    if (esCapitan && !jugador.esCapitan) return ['Con el brazalete', 'inactiva'];
+    if (esViva(b)) return ['En el partido', 'partido'];
+    return activas.has(b.nombre) ? ['Activa', 'activa'] : ['Inactiva', 'inactiva'];
+  };
+  const fila = (b, esCapitan) => {
+    const [texto, clase] = estado(b, esCapitan);
+    return h('li', { class: esCapitan ? 'capitan-bono' : null },
+      h('b', {}, esCapitan ? `Capitán: ${b.nombre}` : b.nombre),
+      h('span', { class: `estado-bono ${clase}` }, texto),
+      h('span', { class: 'texto-bono' }, b.descripcion));
+  };
+  const lista = [...(ficha.bonificaciones ?? []).map((b) => fila(b, false)), ficha.capitan ? fila(ficha.capitan, true) : null];
+  return h('div', { class: 'habilidades' },
+    h('h3', {}, 'Habilidades'),
+    h('ul', { class: 'bonos' }, lista));
+}
 
 // Agrupa los huecos en filas (portero, defensa, medios…) por su altura:
 // dos huecos están en la misma fila si su y difiere 10 o menos.
@@ -272,7 +296,8 @@ export function pantallaAlineacion(app, { club }) {
                 t.capitan === cartaSel.uid ? 'Es el capitán' : 'Hacer capitán'),
               h('button', { class: 'boton peque', onclick: () => { seleccion = null; pintar(); } }, 'Cerrar')))),
         h('div', { class: 'atributos', style: { marginTop: '12px' } },
-          attrs.map((a) => h('div', {}, h('span', {}, ATRIBUTOS[a]), h('b', {}, Math.round(j.attrs[a]))))));
+          attrs.map((a) => h('div', {}, h('span', {}, ATRIBUTOS[a]), h('b', {}, Math.round(j.attrs[a]))))),
+        habilidades(cartaSel.ficha, j, equipo));
     }
 
     // ---------------------------------------------------------- Banquillo
